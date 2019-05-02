@@ -59,15 +59,15 @@ When you've decompressed the blob, you'll get an object with Reddit usernames as
 - `"ns"` - An array of note objects. This is all the usernotes set on a user. Each note object in the array has the following:
 	- `"t"` - The timestamp of the note's creation, a number of *seconds* (not milliseconds) from the epoch (1970-01-01 00:00 UTC).
 	- `"n"` - The note text, a string.
-	- `"m"` - A number representing the moderator who added this note. This number is an index of the `constants.users` array, and the corresponding item in the array is the moderator's name as a string.
-	- `"w"` - A number representing the type/color of the note. This number is an index of the `constants.warnings` array, and the corresponding item in the array is an object describing the note type.
+	- `"m"` - A number representing the moderator who added this note. This number is an index of the `constants.users` array.
+	- `"w"` - A number representing the type/color of the note. This number is an index of the `constants.warnings` array.
 	- `"l"` - A string representing a link to where the note was added from. This string may use one of several special formats, and should *not* be assumed to be a full permalink.
 
 ## Link string formats
 
 To save space, Toolbox avoids storing full URLs in usernotes when it can. Instead, shorthand formats are used and converted into full URLs when read. In the following examples, things in `(PARENTHESES)` are stand-ins for substrings; all other characters are literal.
 
-- `l,(LINKID),(COMMENTID)` represents a link to a comment and is equivalent to `https://www.reddit.com/comments/(LINKID)/_/(COMMENTID)`.
-- `l,(ID)` represents a link to a Reddit submission and is equivalent to `https://www.reddit.com/comments/(LINKID)` or `https://redd.it/(LINKID)`.
+- `l,(SUBMISSIONID),(COMMENTID)` represents a link to a comment, and can be expanded to `https://www.reddit.com/comments/(SUBMISSIONID)/_/(COMMENTID)`.
+- `l,(LINKID)` represents a link to a submission, and can be expanded to `https://www.reddit.com/comments/(SUBMISSIONID)` or `https://redd.it/(SUBMISSIONID)`.
 - `m,(THREADID)` represents a link to an old modmail thread and is equivalent to `https://www.reddit.com/messages/(THREADID)`.
 - Raw URLs are sometimes stored directly. Toolbox itself stores links to new modmail threads as full URLs, for example. Writing full URLs other than new modmail permalinks is discouraged—don't introduce external URLs, and use the shorthand formats for other resources on Reddit. However, for legacy support, you should support reading arbitrary URLs, and optionally convert them to the shorthand formats when applicable.
