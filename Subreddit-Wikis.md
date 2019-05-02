@@ -4,8 +4,8 @@ Toolbox uses Reddit wiki pages for most of its storage. This page documents what
 
 Toolbox configuration for each subreddit is stored in wiki pages on that sub:
 
-- The [`/r/<sub>/wiki/toolbox`](https://github.com/toolbox-team/reddit-moderator-toolbox-redesign/wiki/Subreddit-Wikis:-toolbox) page stores general configuration information. Removal reasons, mod macros, domain tags, and usernote type configuration are all stored on this page.
-- The [`/r/<sub>/wiki/usernotes`](https://github.com/toolbox-team/reddit-moderator-toolbox-redesign/wiki/Subreddit-Wikis:-usernotes) page stores compressed usernotes data and other supporting information.
+- The [[/r/&lt;sub>/wiki/toolbox|Subreddit Wikis: toolbox]] page stores general configuration information. Removal reasons, mod macros, domain tags, and usernote type configuration are all stored on this page.
+- The [[/r/&lt;sub>/wiki/usernotes|Subreddit Wikis: usernotes]] page stores compressed usernotes data and other supporting information.
 
 Additionally, there are some personal data stored in subreddits of the user's choice (usually a personal subreddit, as multiple mods using these wikis on a single sub will result in bad things):
 

@@ -6,7 +6,7 @@ Welcome to the reddit-moderator-toolbox-redesign wiki!
 
 ## For third-party application/script devs
 
-- [Subreddit Wikis](https://github.com/toolbox-team/reddit-moderator-toolbox-redesign/wiki/Subreddit-Wikis:-toolbox) - For information about wiki pages Toolbox uses to store its information. If you want to interface with removal reasons, user notes, or any other subreddit-specific Toolbox features, you'll want to look at these pages.
+- [[Subreddit Wikis]] - For information about wiki pages Toolbox uses to store its information. If you want to interface with removal reasons, user notes, or any other subreddit-specific Toolbox features, you'll want to look at these pages.
 
 ## For Toolbox contributors
 
