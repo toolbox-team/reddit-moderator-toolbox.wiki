@@ -6,6 +6,9 @@ This page contains a plain JSON object with the following properties:
 - `domainTags` - An array of objects representing the domain colors for the subreddit. Each object has:
 	- `name` - The domain that the tag applies to, as a string. (e.g. `"example.com"`)
 	- `color` - The color for the tag, in CSS 6-character hex format with a leading `#`. (e.g. `"#0094FF"`)
+- `banMacros` - An object defining the defaults for bans made through the mod button on this subreddit. Contains:
+	- `banNote` - The default mod-only note to save with the ban. Accepts placeholders.
+	- `banMessage` - The default message sent to the user when they're banned. Accepts placeholders.
 - `removalReasons` - An object describing removal reasons configuration for the subreddit. Strings in this section may accept placeholders, which need to be defined here. TODO
     - `header` - A string applied at the top of removal reason messages. Accepts placeholders.
 	- `footer` - A string applied at the bottom of removal reason messages. Accepts placeholders.
