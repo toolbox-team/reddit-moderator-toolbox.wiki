@@ -8,12 +8,36 @@ This page contains a plain JSON object with the following properties:
 	- `warnings` - An array of note type names as strings. Just like the `users`, array, existing entries in this list are sacred and can never be modified. These names correspond to entries in subreddit configuration; this is kinda a mess and needs to be documented. Each note stores its type as an index of this list. TODO
 - `blob` - A zlib-compressed, base64-encoded string that, when decoded and decompressed, gives a JSON object containing all usernotes.
 
+<details>
+<summary><b>Click to expand:</b> Example of full JSON text</summary>
+
+```json
+{
+	"ver": 6,
+	"constants": {
+		"users": [
+			"creesch",
+			"geo1088"
+		],
+		"warnings": [
+			"abusewarn",
+			"gooduser",
+			null,
+			"ban"
+		]
+	},
+	"blob": "eJyrVkpPzTc0sLBQsqpWyitWsoquVipRsjI0NbU0NjQwNzXQUcpTslLyLFEvVkhUKE5NLkotUSjJV0gtSy2qzM9LVdJRKgcq11HKBZK1sbW1AKKCF4Q="
+}
+```
+
+</details>
+
 ## Working with the `blob`
 
 To convert from the blob string to a usable object/dictionary/etc, do the following:
 
 1. Decode the base64 string to binary data.
-2. Use [`zlib`](https://www.zlib.net/) (or any other tool/package that implements its algorithms) to inflate the compressed binary data into a JSON string.
+2. Use [`zlib`](https://www.zlib.net/) (or any other tool/library that implements its algorithms) to inflate the compressed binary data into a JSON string.
 3. Parse the JSON string into a workable value.
 
 This will yield a JSON object described in the next section.
@@ -32,10 +56,10 @@ const jsonString = pako.inflate(binaryData, {to: 'string'});
 const usersObject = JSON.parse(jsonString);
 ```
 
-To convert a users object back to a blob for saving to the wiki, apply the process in reverse:
+To convert a modified users object back to a blob for saving to the wiki, apply the process in reverse:
 
-1. Convert the modified object back into a JSON string
-2. Use `zlib` (or any tool/library implementing its algorithms) to deflate the JSON string into binary data
+1. Convert the object into a JSON string
+2. Use `zlib` or any compatible tool/library to deflate the JSON string into binary data
 3. Encode the binary data into a base64 string
 
 Another sample implementation in Node.js:
@@ -62,7 +86,45 @@ When you've decompressed the blob, you'll get an object with the following forma
 		- `n` - The note text, a string.
 		- `m` - A number representing the moderator who added this note. This number is an index of the `constants.users` array.
 		- `w` - A number representing the type/color of the note. This number is an index of the `constants.warnings` array.
-		- `l` - A string representing a link to where the note was added from. This string may use one of several special formats (listed below), and should *not* be assumed to be a full permalink.
+		- `l` - A string representing a link to where the note was added from. This string may use one of several special formats (listed below), and should *not* be assumed to be a full permalink. This key may also be `null` or not exist on notes without stored links.
+
+<details>
+<summary><b>Click to expand:</b> Example of a the object in JSON</summary>
+
+```json
+{
+	"geo1088": {
+		"ns": [
+			{
+				"t": 1559310750,
+				"n": "It's a secret to everyone",
+				"w": 1,
+				"m": 1
+			},
+			{
+				"t": 1559310836,
+				"n": "All your usernote are belong to us",
+				"w": 2,
+				"m": 0,
+				"l": "l,bfgb5y,eldfyai"
+			}
+		]
+	},
+	"creesch": {
+		"ns": [
+			{
+				"t": 1559310623,
+				"n": "heh",
+				"w": 0,
+				"m": 1,
+				"l": null
+			}
+		]
+	}
+}
+```
+
+</details>
 
 ## Link string formats
 
