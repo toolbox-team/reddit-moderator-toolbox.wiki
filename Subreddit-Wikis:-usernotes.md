@@ -1,8 +1,10 @@
 # `/r/<sub>/wiki/usernotes`
 
+## *This documentation is a work in progress and may not be accurate.*
+
 This page contains a plain JSON object with the following properties:
 
-- `ver` - Settings format version. This document describes version `6`. Higher values indicate a breaking change to this format.
+- `ver` - Settings format version. This document describes version `6`. Higher values indicate a breaking change to this format. **Always check this value, and never write old schema versions back to the wiki!** See [the section on schema version differences](#known-schema-ver-differences) for more information on reading and updating previous schemas.
 - `constants` - An object with the following:
 	- `users` - An array of *moderator* usernames (without the leading "u/", e.g. `"geo1088"`) representing moderators who have added usernotes to people. Existing entries in this list are sacred: after a moderator is added to this list, they can never be removed. Each individual note stores its responsible moderator as an index of this array. If you need to create a usernote on behalf of a user not in this array, add their name to the end; *never* modify existing entries in this array.
 	- `warnings` - An array of note type names as strings. Just like the `users`, array, existing entries in this list are sacred and can never be modified. These names correspond to entries in subreddit configuration; this is kinda a mess and needs to be documented. Each note stores its type as an index of this list. TODO
@@ -137,7 +139,7 @@ To save space, Toolbox avoids storing full URLs in usernotes when it can. Instea
 
 ## Known schema `ver` differences
 
-Note: Never write data in old schema versions. If you read an old schema version, update the data to the latest version documented here before writing back to the wiki.
+**Never write data in old schema versions.** If you read an old schema version, update the data to the latest version documented here before writing back to the wiki.
 
 - `5`: Identical to `6`, except the `blob` key is not provided. Instead, the `data` key is provided, which contains the uncompressed version of `blob`.
 - `4`: Identical to `5`, except the `t` key on each note object is specified in milliseconds instead of seconds.
