@@ -139,5 +139,5 @@ To save space, Toolbox avoids storing full URLs in usernotes when it can. Instea
 
 Note: Never write data in old schema versions. If you read an old schema version, update the data to the latest version documented here before writing back to the wiki.
 
-- `5`: Identical to `6`, except the `blob` key is not provided. Instead, the `"data"` key is provided, which contains the uncompressed version of `"blob"`.
+- `5`: Identical to `6`, except the `blob` key is not provided. Instead, the `data` key is provided, which contains the uncompressed version of `blob`.
 - `4`: Identical to `5`, except the `t` key on each note object is specified in milliseconds instead of seconds.
