@@ -1,5 +1,7 @@
 # `/r/<sub>/wiki/toolbox`
 
+## *This documentation is a work in progress and may not be accurate.*
+
 This page contains a plain JSON object with the following properties:
 
 - `ver` - Settings format version. This document describes version `1`. Higher values indicate a breaking change to this format.
