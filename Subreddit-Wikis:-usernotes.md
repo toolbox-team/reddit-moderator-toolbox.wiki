@@ -54,14 +54,15 @@ const blob = Buffer.from(binaryData).toString('base64');
 
 ## The users object
 
-When you've decompressed the blob, you'll get an object with Reddit usernames as keys and objects as values. Each user's object has the following properties:
+When you've decompressed the blob, you'll get an object with the following format:
 
-- `ns` - An array of note objects. This is all the usernotes set on a user. Each note object in the array has the following:
-	- `t` - The timestamp of the note's creation, a number of *seconds* (not milliseconds) from the epoch (1970-01-01 00:00 UTC).
-	- `n` - The note text, a string.
-	- `m` - A number representing the moderator who added this note. This number is an index of the `constants.users` array.
-	- `w` - A number representing the type/color of the note. This number is an index of the `constants.warnings` array.
-	- `l` - A string representing a link to where the note was added from. This string may use one of several special formats, and should *not* be assumed to be a full permalink.
+- Top-level keys of the object are Reddit usernames. Each contains an object with the following:
+	- `ns` - An array of note objects representing all the usernotes set on the user. Each note object in the array has the following:
+		- `t` - The timestamp of the note's creation, a number of *seconds* (not milliseconds) from the epoch (1970-01-01 00:00 UTC).
+		- `n` - The note text, a string.
+		- `m` - A number representing the moderator who added this note. This number is an index of the `constants.users` array.
+		- `w` - A number representing the type/color of the note. This number is an index of the `constants.warnings` array.
+		- `l` - A string representing a link to where the note was added from. This string may use one of several special formats (listed below), and should *not* be assumed to be a full permalink.
 
 ## Link string formats
 
