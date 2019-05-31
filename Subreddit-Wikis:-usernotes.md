@@ -4,7 +4,7 @@ This page contains a plain JSON object with the following properties:
 
 - `"ver"` - Settings format version. This document describes version `6`. Higher values indicate a breaking change to this format.
 - `"constants"` - An object with the following:
-	- `"users"` - An array of *moderator* usernames (without the leading "u/", e.g. `"geo1088"`) representing moderators who have added usernotes to people. Existing entries in this list are sacred: after a moderator is added to this list, they can never be removed. Each individual note stores its responsible moderator as an index corresponding to a moderator in this array. If you need to create a usernote on behalf of a user not in this array, add their name to the end; *never* modify existing entries in this array.
+	- `"users"` - An array of *moderator* usernames (without the leading "u/", e.g. `"geo1088"`) representing moderators who have added usernotes to people. Existing entries in this list are sacred: after a moderator is added to this list, they can never be removed. Each individual note stores its responsible moderator as an index of this array. If you need to create a usernote on behalf of a user not in this array, add their name to the end; *never* modify existing entries in this array.
 	- `"warnings"` - An array of note type names as strings. Just like the `users`, array, existing entries in this list are sacred and can never be modified. These names correspond to entries in subreddit configuration; this is kinda a mess and needs to be documented. Each note stores its type as an index of this list. TODO
 - `"blob"` - A zlib-compressed, base64-encoded string that, when decoded and decompressed, gives a JSON object containing all usernotes.
 
@@ -71,3 +71,10 @@ To save space, Toolbox avoids storing full URLs in usernotes when it can. Instea
 - `l,(LINKID)` represents a link to a submission, and can be expanded to `https://www.reddit.com/comments/(SUBMISSIONID)` or `https://redd.it/(SUBMISSIONID)`.
 - `m,(THREADID)` represents a link to an old modmail thread and is equivalent to `https://www.reddit.com/messages/(THREADID)`.
 - Raw URLs are sometimes stored directly. Toolbox itself stores links to new modmail threads as full URLs, for example. Writing full URLs other than new modmail permalinks is discouraged—don't introduce external URLs, and use the shorthand formats for other resources on Reddit. However, for legacy support, you should support reading arbitrary URLs, and optionally convert them to the shorthand formats when applicable.
+
+## Known Version Differences
+
+Note: Never write data in old schema versions. If you read an old schema version, update the data to the latest version documented here before writing back to the wiki.
+
+- `"v5"`: Identical to `"v6"`, but `"blob"` is not provided. Instead, the `"data"` key is provided, which contains the uncompressed version of `"blob"`.
+- `"v4"`: Identical to `"v5"`, but the `"t"` key on each note object is specified in milliseconds instead of seconds.
