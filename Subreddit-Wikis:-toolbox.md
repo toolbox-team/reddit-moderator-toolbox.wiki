@@ -42,7 +42,7 @@ This page contains a plain JSON object with the following properties:
 	- `text` - The "title" of the note, describing what the note type represents.
 	- `color` - Any valid CSS color string. The color associated with this note type.
 
-	**If this key does not exist,** the following should be used as a default:
+	**If this property does not exist,** the following should be used as a default:
 
 	```json
 	[
@@ -56,5 +56,5 @@ This page contains a plain JSON object with the following properties:
 	]
 	```
 
-	When creating a usernote type on a subreddit where this key was previously undefined, include this default array and add your new type to it. When editing one of the default types on a sub where this key is undefined, include all the default entries, not just the ones you edited. For more information about how this is implemented, see the [[usernotes documentation|Subreddit Wikis: usernotes]].
+	Note that if the property *does* exist, this array will not be added to it. Therefore, when creating a usernote type on a subreddit where this key was previously undefined, include this default array and add your new type to it, and when editing one of the default types in the same situation, include all the default entries, not just the ones you edited. For more information about how this is implemented, see the [[usernotes documentation|Subreddit Wikis: usernotes]].
 - Others (TODO)
