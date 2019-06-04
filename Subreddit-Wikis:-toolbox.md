@@ -37,4 +37,24 @@ This page contains a plain JSON object with the following properties:
 	- `sticky` - If `true`, the thread is stickied when the macro is used.
 	- `archivemodmail` - If `true`, the new modmail thread is archived when the macro is used.
 	- `highlightmodmail` - If `true`, the new modmail thread is highlighted when the macro is used.
+- `usernoteColors` - An array of objects representing the possible types for usernotes in the subreddit. Each object has the following:
+	- `key` - A string used to identify this usernote type internally. **Do not change this value when editing the type.** Doing so will break associations to existing notes.
+	- `text` - The "title" of the note, describing what the note type represents.
+	- `color` - Any valid CSS color string. The color associated with this note type.
+
+	**If this key does not exist,** the following should be used as a default:
+
+	```json
+	[
+		{"key": "gooduser", "color": "green", "text": "Good Contributor"},
+		{"key": "spamwatch", "color": "fuchsia", "text": "Spam Watch"},
+		{"key": "spamwarn", "color": "purple", "text": "Spam Warning"},
+		{"key": "abusewarn", "color": "orange", "text": "Abuse Warning"},
+		{"key": "ban", "color": "red", "text": "Ban"},
+		{"key": "permban", "color": "darkred", "text": "Permanent Ban"},
+		{"key": "botban", "color": "black", "text": "Bot Ban"}
+	]
+	```
+
+	When creating a usernote type on a subreddit where this key was previously undefined, include this default array and add your new type to it. When editing one of the default types on a sub where this key is undefined, include all the default entries, not just the ones you edited. For more information about how this is implemented, see the [[usernotes documentation|Subreddit Wikis: usernotes]].
 - Others (TODO)
