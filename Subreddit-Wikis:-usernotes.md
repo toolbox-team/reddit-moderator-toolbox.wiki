@@ -78,6 +78,28 @@ const binaryData = pako.deflate(jsonString);
 const blob = Buffer.from(binaryData).toString('base64');
 ```
 
+## Working with note types
+
+Toolbox reads its usernote types from the [[subreddit configuration|Subreddit Wikis: toolbox]]'s `usernoteColors` key. If this key is not present, the following array of note types is used instead:
+
+```json
+[
+	{"key": "gooduser", "color": "green", "text": "Good Contributor"},
+	{"key": "spamwatch", "color": "fuchsia", "text": "Spam Watch"},
+	{"key": "spamwarn", "color": "purple", "text": "Spam Warning"},
+	{"key": "abusewarn", "color": "orange", "text": "Abuse Warning"},
+	{"key": "ban", "color": "red", "text": "Ban"},
+	{"key": "permban", "color": "darkred", "text": "Permanent Ban"},
+	{"key": "botban", "color": "black", "text": "Bot Ban"}
+]
+```
+
+When a usernote is created, the `warnings` array described on this page is checked. If the usernote type's `key` value is not in the `warnings` array, it is added at the end. The new usernote then stores its `w` property as the index of that `key` in the `warnings` array.
+
+When reading usernotes, the type of the note is the type stored in the subreddit configuration with a `key` property equal to the item of the `warnings` array at the index specified by the note's `w` property.
+
+For more information about modifying existing usernote types, see the [[subreddit configuration documentation|Subreddit Wikis: toolbox]].
+
 ## The users object
 
 When you've decompressed the blob, you'll get an object with the following format:
