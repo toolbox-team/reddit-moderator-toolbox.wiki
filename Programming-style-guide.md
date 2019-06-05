@@ -1,15 +1,15 @@
 Since toolbox is a project that receives contributions from multiple people from various programming backgrounds it is important to be aware of style conventions. This document's aim is to make it easier for someone who starts work on toolbox to familiarize themselves with the style conventions agreed upon in toolbox. 
 
-## Use an editor that supports ESLint and EditorConfig
+# Use an editor that supports ESLint and EditorConfig
 The majority of the programming style we require is defined and enforced through the configuration of these two tools. 
 
-# ESLint
+## ESLint
 
 The majority of our javascript styles are enforced through [ESLint](https://eslint.org/). 
 
 To see what rules are configured you can have a look at the project [.eslintrc.json](../../blob/master/.eslintrc.json) file. 
 
-# .editorconfig
+## .editorconfig
 
 In addition to ESLint we use EditorConfig to enforce some general style related things. Most obviously tabs which we have defined as 4 spaces. Also here we recommend using an editor that has support for EditorConfig
 
