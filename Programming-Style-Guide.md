@@ -2,7 +2,9 @@ Since toolbox is a project that receives contributions from multiple people from
 
 # Use an editor that supports ESLint and EditorConfig
 The majority of the programming style we require is defined and enforced through the configuration of these two tools. 
-So the easiest way to make sure that you follow them is by using an editor that supports both. [[Here is an example on how to set up Visual Studio Code|Style-guide:-Setting-up-Visual-Studio-Code]]
+So the easiest way to make sure that you follow them is by using an editor that supports both. [[Here is an example on how to set up Visual Studio Code|Style-guide:-Setting-up-Visual-Studio-Code]], you are of course free to use any other editor as long as it either supports ESLint and EditorConfig or you make sure the specified styles are followed in some fashion. 
+
+When you commit code to this repository or make a pull request the code will automatically be checked for compliance with these guidelines.
 
 ## ESLint
 
@@ -12,7 +14,7 @@ To see what rules are configured you can have a look at the project [.eslintrc.j
 
 ## .editorconfig
 
-In addition to ESLint we use EditorConfig to enforce some general style related things. Most obviously tabs which we have defined as 4 spaces. Also here we recommend using an editor that has support for EditorConfig
+In addition to ESLint we use EditorConfig to enforce some general style related things. Most obviously tabs which we have defined as 4 spaces. Also see  [.eslintrc.json](../blob/master/.editorconfig)
 
 # Javascript 
 
