@@ -2,3 +2,5 @@
 - [[Subreddit Wikis]]
 	- [[/w/toolbox|Subreddit Wikis: toolbox]]
 	- [[/w/usernotes|Subreddit Wikis: usernotes]]
+- [[Programming Style Guide]]
+	- [[Setting up Visual Studio Code|Style Guide: Setting up Visual Studio Code]]
