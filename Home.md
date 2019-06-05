@@ -11,4 +11,4 @@ Welcome to the reddit-moderator-toolbox-redesign wiki!
 ## For Toolbox contributors
 
 - [[Programming Style Guide]]
-- [JSDoc code documentation](../blob/master/code_jsdocs.md). WIP
+- [JSDoc code documentation](../blob/master/code_jsdocs.md) WIP
