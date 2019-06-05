@@ -2,7 +2,7 @@ Since toolbox is a project that receives contributions from multiple people from
 
 # Use an editor that supports ESLint and EditorConfig
 The majority of the programming style we require is defined and enforced through the configuration of these two tools. 
-So the easiest way to make sure that you follow them is by using an editor that supports both. [Here is an example on how to set up Visual Studio Code](../Style-guide:-Setting-up-Visual-Studio-Code)
+So the easiest way to make sure that you follow them is by using an editor that supports both. [[Here is an example on how to set up Visual Studio Code|Style-guide:-Setting-up-Visual-Studio-Code]]
 
 ## ESLint
 
