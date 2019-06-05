@@ -8,7 +8,7 @@ So the easiest way to make sure that you follow them is by using an editor that 
 
 The majority of our javascript styles are enforced through [ESLint](https://eslint.org/). 
 
-To see what rules are configured you can have a look at the project [.eslintrc.json](../../blob/master/.eslintrc.json) file. 
+To see what rules are configured you can have a look at the project [.eslintrc.json](../blob/master/.eslintrc.json) file. 
 
 ## .editorconfig
 
