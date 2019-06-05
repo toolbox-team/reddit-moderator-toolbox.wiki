@@ -14,7 +14,7 @@ To see what rules are configured you can have a look at the project [.eslintrc.j
 
 ## .editorconfig
 
-In addition to ESLint we use EditorConfig to enforce some general style related things. Most obviously tabs which we have defined as 4 spaces. Also see  [.eslintrc.json](../blob/master/.editorconfig)
+In addition to ESLint we use EditorConfig to enforce some general style related things. Most obviously tabs which we have defined as 4 spaces. Also see [.editorconfig](../blob/master/.editorconfig)
 
 # Javascript 
 
