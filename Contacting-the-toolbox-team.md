@@ -2,7 +2,7 @@ If you have questions about toolbox or want to contribute we encourage you to jo
 
 # Discord 
 
-[You can join through here](https://discord.gg/8fGCykQ). Channel names should explain themsevels. 
+[You can join through here](https://discord.gg/8fGCykQ). Channel names should explain themselves. 
 
 # IRC 
 
