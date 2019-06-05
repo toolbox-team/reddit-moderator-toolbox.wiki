@@ -1,3 +1,7 @@
+This document aims to give a global overview of the toolbox module structure. Refer to the [JSDoc code documentation](../blob/master/code_jsdocs.md) for the most recent and more detailed information.
+
+# Example empty module
+
 ```javascript
 function exampleModule () {
     const self = new TB.Module('Developer Tools');
