@@ -21,6 +21,7 @@ function exampleModule () {
         title: 'The title the setting will have for the user',
     });
 
+    // Another example setting
     self.register_setting('ThisIsASelector', { // setting name
         type: 'selector', // Setting type
         values: ['value', 'Other value', 'Third value'],
