@@ -22,7 +22,7 @@ function exampleModule () {
     });
 
     // Another example setting
-    self.register_setting('ThisIsASelector', { // setting name
+    self.register_setting('thisIsASelector', { // setting name
         type: 'selector', // Setting type
         values: ['value', 'Other value', 'Third value'],
         default: 'value', // The default setting value.
@@ -31,6 +31,10 @@ function exampleModule () {
 
     // Module init
     self.init = function () {
+        // Access settings
+        const booleanSetting = self.setting('thisIsAboolean'),
+              selectorSetting = self.setting('thisIsASelector');
+
         // Module functionality
     }
 
