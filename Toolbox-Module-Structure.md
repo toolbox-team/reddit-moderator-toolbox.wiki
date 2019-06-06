@@ -14,11 +14,18 @@ function exampleModule () {
     self.config['betamode'] = false;
 
     // Example setting
-    self.register_setting('apiHelper', {
+    self.register_setting('thisIsAboolean', { // setting name
         type: 'boolean', // Setting type
         default: false, // The default setting value.
         advanced: false, // If set to true the setting will not show up for the user unless the specifically enabled settings.
         title: 'The title the setting will have for the user',
+    });
+
+    self.register_setting('ThisIsASelector', { // setting name
+        type: 'selector', // Setting type
+        values: ['value', 'Other value', 'Third value'],
+        default: 'value', // The default setting value.
+        title: 'This is a selector setting',
     });
 
     // Module init
