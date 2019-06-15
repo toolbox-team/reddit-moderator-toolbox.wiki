@@ -41,7 +41,7 @@ Good:
 
 ```javascript
     foo.each(function() {
-        var $this = $(this);
+        const $this = $(this);
         $this.jqueryBar();
         $this.jqueryBaz();
         this.nativeBar();
