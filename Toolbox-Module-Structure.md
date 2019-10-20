@@ -1,4 +1,4 @@
-This document aims to give a global overview of the toolbox module structure. Refer to the [JSDoc code documentation](../blob/master/code_jsdocs.md) for the most recent and more detailed information.
+This document aims to give a global overview of the toolbox module structure. Refer to the [JSDoc code documentation](https://toolbox-team.github.io/source-docs/) for the most recent and more detailed information.
 
 # Example empty module
 
