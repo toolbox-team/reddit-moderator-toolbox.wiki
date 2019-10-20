@@ -12,4 +12,4 @@ Welcome to the reddit-moderator-toolbox-redesign wiki!
 
 - [Contributor guidelines](../blob/master/CONTRIBUTING.md)
 - [[Programming Style Guide]]
-- [JSDoc code documentation](../blob/master/code_jsdocs.md) WIP
+- [JSDoc code documentation](https://toolbox-team.github.io/source-docs/) WIP
