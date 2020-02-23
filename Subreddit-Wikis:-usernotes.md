@@ -156,7 +156,7 @@ To save space, Toolbox avoids storing full URLs in usernotes when it can. Instea
 
 - `l,(SUBMISSION_ID),(COMMENT_ID)` represents a link to a comment, and can be expanded to `https://www.reddit.com/comments/(SUBMISSION_ID)/_/(COMMENT_ID)`.
 - `l,(SUBMISSION_ID)` represents a link to a submission, and can be expanded to `https://www.reddit.com/comments/(SUBMISSION_ID)` or `https://redd.it/(SUBMISSION_ID)`.
-- `m,(THREAD_ID)` represents a link to an old modmail thread and is equivalent to `https://www.reddit.com/messages/(THREAD_ID)`.
+- `m,(THREAD_ID)` represents a link to an old modmail thread and is equivalent to `https://www.reddit.com/message/messages/(THREAD_ID)`.
 - Full URLs are sometimes stored directly. Toolbox itself stores links to new modmail threads as full URLs, for example. Writing full URLs other than new modmail permalinks is discouraged—don't introduce external URLs, and use the shorthand formats for other resources on Reddit. However, for legacy support, you should support reading arbitrary URLs (not just new modmail links), and optionally convert them to the shorthand formats when applicable.
 
 ## Known schema `ver` differences
