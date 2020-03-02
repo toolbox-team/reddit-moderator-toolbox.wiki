@@ -22,7 +22,7 @@ In addition to ESLint we use EditorConfig to enforce some general style related 
 
 You should clearly mark variables which contain jQuery objects by preceding the name with "$". For example, in Mod Button, we have `$popup`, which is a jQuery object referencing the current `.mod-popup` object.
 
-## Cbjects should only be converted jQuery objects once. 
+## Objects should only be converted jQuery objects once. 
 
 Bad:
 
