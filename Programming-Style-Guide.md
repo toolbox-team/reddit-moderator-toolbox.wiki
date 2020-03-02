@@ -22,8 +22,7 @@ In addition to ESLint we use EditorConfig to enforce some general style related 
 
 You should clearly mark variables which contain jQuery objects by preceding the name with "$". For example, in Mod Button, we have `$popup`, which is a jQuery object referencing the current `.mod-popup` object.
 
-
-## objects should only be converted jQuery objects once. 
+## Cbjects should only be converted jQuery objects once. 
 
 Bad:
 
@@ -46,6 +45,48 @@ Good:
         $this.jqueryBaz();
         this.nativeBar();
     });
+```
+
+## JSDoc
+
+We use [JSDoc](https://jsdoc.app/) to document helper methods and constants in Toolbox's code. For consistency, we use these guidelines when writing JSDoc tags:
+
+- The description should be the first thing
+- Use `@function` and `@constant` without a name to document the type of namespace members
+- Lines should end somewhere between columns 80 and 120 (you can set up rulers for this in many editors)
+- Include expected types for all parameters and the return value
+- Only omit `@returns` if the function does not return a value
+- Add descriptions for parameters and return values unless they are self-explanatory
+- Functions which take an options object should have all possible options documented
+- Denote optional parameters as `[foo]`, and default values with `[foo=default]
+- Prefer periods at the end of descriptions, but never
+
+For example:
+
+```js
+/**
+ * Squares a number.
+ * @function
+ * @param {number} num
+ * @returns {number}
+ */
+function square (...) {...}
+
+/**
+ * Greets a user.
+ * @function
+ * @param {object} options
+ * @param {string} [options.greeting = 'Hello'] The greeting to use
+ * @param {string} options.name The user to greet
+ * @returns {string} The greeting string
+ */
+function greet (...) {...}
+
+/**
+ * True if the user is on new Reddit, false otherwise.
+ * @constant {string}
+ */
+const isOnNewReddit = ...;
 ```
 
 # HTML & CSS
