@@ -58,8 +58,8 @@ We use [JSDoc](https://jsdoc.app/) to document helper methods and constants in T
 - Only omit `@returns` if the function does not return a value
 - Add descriptions for parameters and return values unless they are self-explanatory
 - Functions which take an options object should have all possible options documented
-- Denote optional parameters as `[foo]`, and default values with `[foo=default]
-- Prefer periods at the end of descriptions, but never
+- Denote optional parameters as `[foo]`, and default values with `[foo=default]`
+- Prefer periods at the end of member descriptions, but never at the end of parameter or return value descriptions
 
 For example:
 
