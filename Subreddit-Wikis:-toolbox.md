@@ -25,8 +25,8 @@ This page contains a plain JSON object with the following properties:
 		- `text` - Text content of the removal reason. Accepts placeholders, as well as a subset of HTML which needs to be documented. TODO
 		- `flairText` - Flair text to be applied to posts this reason is used on. Empty string for none.
 		- `flairCSS` - Flair CSS class to be applied to posts this reason is used on. Empty string for none.
-		- `removePosts` - Boolean to indicate that the removal reason is applicable to submissions.
-		- `removeComments` - Boolean to indicate that the removal reason is applicable to comments.
+		- `removePosts` - If `true`, the removal reason is applicable to submissions.
+		- `removeComments` -  If `true`, the removal reason is applicable to comments.
 - `modMacros` - An array of objects representing the mod macros for the subreddit. Each object has:
 	- `title` - Title of the macro.
 	- `text` - Text content of the macro reply left when the macro is used.
