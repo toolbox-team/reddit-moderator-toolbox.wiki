@@ -16,15 +16,23 @@ This page contains a plain JSON object with the following properties:
 	- `footer` - A string applied at the bottom of removal reason messages. Accepts placeholders.
 	- `pmsubject` - A string defining the default subject to use when sending a removal reason as a private message or modmail message. Accepts placeholders.
 	- `logreason` - TODO
-	- `logsub` - TODO
+	- `logsub` - A string representing a subreddit name (without the /r/) to log removal reason to.
 	- `logtitle` - TODO
-	- `bantitle` - TODO
-	- `getfrom` - TODO
+	- `bantitle` - A string defining the default subject to use when sending a ban message.
+	- `getfrom` - A string to fetch removal reasons from. This will override all other settings.
+	- `removalOption` - Option to suggest removal options to moderators, force options on moderators, or leave up to individual moderator preference
+	- `typeReply` - Option to leave removal message as a comment, pm, both, or send nothing and log the removal
+	- `typeStickied` - Boolean. If true and replying as a comment, sticky the comment
+	- `typeLockComment` - Boolean. If true and replying as a comment, lock the comment
+	- `typeAsSub` - Boolean. If true and replying through PM, send the PM as from the subreddit.
+	- `autoArchive` - Boolean. Automatically archive sent modmail through PM (Only with new modmail)
+	- `typeLockThread` - Boolean. Lock the removed thread.
 	- `reasons` - An array of objects representing the removal reason templates for the subreddit. Each has:
 		- `title` - Title of the removal reason.
 		- `text` - Text content of the removal reason. Accepts placeholders, as well as a subset of HTML which needs to be documented. TODO
 		- `flairText` - Flair text to be applied to posts this reason is used on. Empty string for none.
 		- `flairCSS` - Flair CSS class to be applied to posts this reason is used on. Empty string for none.
+		- `flairTemplateID` - TODO
 		- `removePosts` - If `true`, the removal reason is applicable to submissions.
 		- `removeComments` -  If `true`, the removal reason is applicable to comments.
 - `modMacros` - An array of objects representing the mod macros for the subreddit. Each object has:
