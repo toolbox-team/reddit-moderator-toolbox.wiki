@@ -39,21 +39,21 @@ This page contains a plain JSON object with the following properties:
 To convert from the blob string to a usable object/dictionary/etc, do the following:
 
 1. Decode the base64 string to binary data.
-2. Use [`zlib`](https://www.zlib.net/) (or any other tool/library that implements its algorithms) to inflate the compressed binary data into a JSON string.
+2. Use [zlib](https://www.zlib.net/) (or any other tool/library that implements its algorithms) to inflate the compressed binary data into a JSON string.
 3. Parse the JSON string into a workable value.
 
 This will yield a JSON object described in the next section.
 
-For example, a sample implementation in Node.js, using the [`pako`](https://github.com/nodeca/pako) library for its `zlib` implementation:
+For example, a sample implementation in Node.js, using the [built-in `zlib` package](https://nodejs.org/api/zlib.html):
 
 ```js
-const pako = require('pako');
+const {inflateSync} = require('zlib');
 const blob = '...'; // This would be the full base64 string
 
-// Use a Buffer to convert the data from a base64 string to a binary string
-const binaryData = Buffer.from(blob, 'base64').toString('binary');
-// Use pako to inflate/decompress the binary data into a JSON string
-const jsonString = pako.inflate(binaryData, {to: 'string'});
+// Read the base64 string into a Buffer
+const buffer = Buffer.from(blob, 'base64');
+// Inflate/decompress the binary data into a JSON string
+const jsonString = inflateSync(buffer).toString('utf-8');
 // Parse the string as JSON to get our final users object
 const usersObject = JSON.parse(jsonString);
 ```
@@ -61,19 +61,19 @@ const usersObject = JSON.parse(jsonString);
 To convert a modified users object back to a blob for saving to the wiki, apply the process in reverse:
 
 1. Convert the object into a JSON string
-2. Use `zlib` or any compatible tool/library to deflate the JSON string into binary data
+2. Use zlib or any compatible tool/library to deflate the JSON string into binary data
 3. Encode the binary data into a base64 string
 
 Another sample implementation in Node.js:
 
 ```js
-const pako = require('pako');
+const {deflateSync} = require('zlib');
 const usersObject = {...}; // This would be the full users object
 
 // Stringify the object
 const jsonString = JSON.stringify(usersObject);
 // Deflate/compress the string
-const binaryData = pako.deflate(jsonString);
+const buffer = zlib.deflateSync(jsonString);
 // Convert binary data to a base64 string with a Buffer
 const blob = Buffer.from(binaryData).toString('base64');
 ```
