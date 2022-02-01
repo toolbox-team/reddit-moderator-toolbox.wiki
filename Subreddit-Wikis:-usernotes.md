@@ -73,7 +73,7 @@ const usersObject = {...}; // This would be the full users object
 // Stringify the object
 const jsonString = JSON.stringify(usersObject);
 // Deflate/compress the string
-const buffer = zlib.deflateSync(jsonString);
+const binaryData = zlib.deflateSync(jsonString);
 // Convert binary data to a base64 string with a Buffer
 const blob = Buffer.from(binaryData).toString('base64');
 ```
