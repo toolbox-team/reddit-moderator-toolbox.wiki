@@ -1,48 +1,43 @@
-This document aims to give a global overview of the toolbox module structure. Refer to the [JSDoc code documentation](https://toolbox-team.github.io/source-docs/) for the most recent and more detailed information.
+This document aims to give a global overview of the toolbox module structure. Refer to the `Module` class source code in `tbmodule.js` for more information.
 
-# Example empty module
+Modules are defined in individual files by constructing and exporting an instance of `Module`, a named export from `tbmodule.js`. They are then imported and registered in `init.js` after startup checks are performed. Helper functions, constants, etc. can be defined at the top level, and helpers can also be exported to facilitate interoperation between modules if desired.
+
+## Example empty module
 
 ```javascript
-function exampleModule () {
-    const self = new TB.Module('Developer Tools');
-    self.shortname = 'DevTools';
+// modules/mymodule.js
+import {Module} from '../tbmodule.js';
 
-    //Default settings
-    self.settings['enabled']['default'] = true;
+// The actual module should be the default export
+export default new Module({
+    name: 'My Module', // Module name displayed in settings UI
+    id: 'MyModule', // Internal module ID used in log messages and storage keys
+    enabledByDefault: true, // Enables module on fresh installs
+    settings: [
+        {
+            id: 'thisIsABoolean',
+            description: 'The text accompanying the setting control in the settings page',
+            type: 'boolean',
+            default: false,
+            advanced: true,
+        },
+        {
+            id: 'thisIsASelector',
+            description: 'This is a selector setting',
+            type: 'selector',
+            values: ['value', 'Other value', 'Third value'],
+            default: 'value',
+        },
+    ],
+}, async function ({thisIsABoolean, thisIsASelector}) {
+    // Module initializer - run as soon as possible if the module is enabled
+    // If not using an arrow function, `this` is bound to the module instance
+    // thisIsABoolean and thisIsASelector refer to the current values of the settings with those IDs
 
-    // True if not specifically set to false here. 
-    self.config['betamode'] = false;
+    // Module instances have logging utilities built in:
+    this.success('Hello from the new module!');
 
-    // Example setting
-    self.register_setting('thisIsAboolean', { // setting name
-        type: 'boolean', // Setting type
-        default: false, // The default setting value.
-        advanced: false, // If set to true the setting will not show up for the user unless the specifically enabled settings.
-        title: 'The title the setting will have for the user',
-    });
-
-    // Another example setting
-    self.register_setting('thisIsASelector', { // setting name
-        type: 'selector', // Setting type
-        values: ['value', 'Other value', 'Third value'],
-        default: 'value', // The default setting value.
-        title: 'This is a selector setting',
-    });
-
-    // Module init
-    self.init = function () {
-        // Access settings
-        const booleanSetting = self.setting('thisIsAboolean'),
-              selectorSetting = self.setting('thisIsASelector');
-
-        // Module functionality
-    }
-
-    // Register the module
-    TB.register_module(self);
-}
-
-window.addEventListener('TBModuleLoaded', () => {
-    exampleModule();
+    // Update a setting
+    await this.set('thisIsASelector', 'Other value');
 });
 ```
